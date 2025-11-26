@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Manager - Dark Theme</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #212121;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            color: #EEEEEE;
+        }
+
+        .container {
+            width: 800px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4DD0E1;
+        }
+
+        .card {
+            background: #2E2E2E;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            border: 1px solid #4DD0E1;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #4DD0E1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #EEEEEE;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #4DD0E1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #1E1E1E;
+            color: #EEEEEE;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4DD0E1;
+            color: #212121;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #37b8ca;
+        }
+
+        .output {
+            margin-top: 15px;
+            background: #1D1D1D;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #4DD0E1;
+        }
+
+        .output p {
+            margin: 6px 0;
+            color: #EEEEEE;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Gerenciador de Cargos (Role Manager)</h1>
+
+    <!-- CRIAR -->
+    <div class="card">
+        <h2>Criar Cargo</h2>
+
+        <label>ID do Cargo</label>
+        <input id="createId" type="text" placeholder="Ex: 12345">
+
+        <label>Título do Cargo</label>
+        <input id="createRole" type="text" placeholder="Ex: Presidente">
+
+        <label>Instituição</label>
+        <input id="createFrom" type="text" placeholder="Ex: Brasil">
+
+        <button onclick="criarCargo()">Criar</button>
+        <div class="output" id="createOutput"></div>
+    </div>
+
+    <!-- TRANSFERIR -->
+    <div class="card">
+        <h2>Transferir Cargo</h2>
+
+        <label>ID do Cargo</label>
+        <input id="transferId" type="text" placeholder="Ex: 12345">
+
+        <label>Novo Dono (endereço)</label>
+        <input id="transferTo" type="text" placeholder="Ex: 0x1234...">
+
+        <button onclick="transferirCargo()">Transferir</button>
+        <div class="output" id="transferOutput"></div>
+    </div>
+
+    <!-- CONSULTAR -->
+    <div class="card">
+        <h2>Consultar Cargo</h2>
+
+        <label>ID do Cargo</label>
+        <input id="queryId" type="text" placeholder="Ex: 12345">
+
+        <button onclick="consultarCargo()">Consultar</button>
+        <div class="output" id="queryOutput"></div>
+    </div>
+
+</div>
+
+<script>
+    function criarCargo() {
+        const id = document.getElementById("createId").value;
+        const role = document.getElementById("createRole").value;
+        const from = document.getElementById("createFrom").value;
+
+        document.getElementById("createOutput").innerHTML = `
+            <p><strong>Cargo criado!</strong></p>
+        `;
+    }
+
+    function transferirCargo() {
+        const id = document.getElementById("transferId").value;
+        const to = document.getElementById("transferTo").value;
+
+        document.getElementById("transferOutput").innerHTML = `
+            <p><strong>Transferência realizada!</strong></p>
+        `;
+    }
+
+    function consultarCargo() {
+        const id = document.getElementById("queryId").value;
+
+        document.getElementById("queryOutput").innerHTML = `
+            <p><strong>ID:</strong> ${id}</p>
+            <p><strong>Cargo:</strong> Presidente</p>
+            <p><strong>Instituição:</strong> ICMC</p>
+            <p>Ativo:</strong> true</p>
+            <p><strong>Owner:</strong> 0xA0b2F...9031</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
